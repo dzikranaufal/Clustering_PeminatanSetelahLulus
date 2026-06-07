@@ -18,6 +18,7 @@ def input_centroid(K, jumlah_atribut):
         titik = []
         for j in range(jumlah_atribut):
             nilai = float(input(f"Atribut {j + 1}: "))
+            nilai = (nilai - 1) / (5 - 1)
             titik.append(nilai)
         centroid.append(titik)
         print()
@@ -140,6 +141,11 @@ def main():
     df["Kerja"] = df[["A2", "B2", "C5", "D1"]].mean(axis=1)
     df["Kuliah"] = df[["A3", "B1", "C4", "D2", "C2"]].mean(axis=1)
     df["Bingung"] = df[["D4", "A1_bingung"]].mean(axis=1)
+
+    df["Kerja"] = (df["Kerja"] - 1) / 4
+    df["Kuliah"] = (df["Kuliah"] - 1) / 4
+    df["Bingung"] = (df["Bingung"] - 1) / 4
+
     df_cluster = df[["Nama", "Kerja", "Kuliah", "Bingung"]]
 
     K = 3
